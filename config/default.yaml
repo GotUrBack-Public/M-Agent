@@ -1,0 +1,75 @@
+# M-Agent default configuration.
+# Copy to config/local.yaml to override; env vars (MAGENT_*) win over both.
+
+server:
+  host: 127.0.0.1          # bind to localhost only — this is a local dashboard
+  port: 8077
+  open_browser: true
+
+ollama:
+  base_url: http://localhost:11434
+  model: llama3.1:8b       # any local Ollama model; change in the dashboard settings
+  timeout_seconds: 180
+  temperature: 0.2
+  # keep_alive controls how long Ollama keeps the model loaded between calls
+  keep_alive: 10m
+
+mforce:
+  # Path to the bundled MForce Enhanced Framework (the flagship engine).
+  # A copy is vendored into tools/mforce by default.
+  root: tools/mforce
+  operator: m-agent        # recorded in the MForce audit trail
+  # command used to invoke MForce's python entrypoint
+  python: python3
+
+scope:
+  # How M-Agent treats targets before handing them to MForce's own gate:
+  #   enforce  - target must be inside an engagement scope you defined (recommended)
+  #   lab      - only private/lab ranges allowed by default; warn on public targets
+  #   confirm  - any target allowed but every new one is logged and needs confirmation
+  policy: enforce
+  lab_networks:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 127.0.0.0/8
+    - 169.254.0.0/16
+
+storage:
+  database: data/m-agent.db
+  skills_dir: skills       # drag-and-drop agent skills live here
+  tools_dir: tools         # drag-and-drop / vendored tools live here
+  quarantine_dir: data/quarantine   # downloads/uploads land here before approval
+
+findings:
+  # risk index model: cvss-like produces a 0.0-10.0 score + severity band
+  scheme: cvss-like
+
+agent:
+  # Let the agent use the internet via explicit, logged tools (web_search, web_fetch).
+  # The local model itself never calls out directly; only these tools do, and every
+  # call is recorded in the activity log.
+  internet_enabled: false
+  max_steps: 12            # safety cap on autonomous tool-call iterations per task
+
+privileged:
+  # "Administrator rights" button in the dashboard flips this on.
+  # It ONLY enables a fixed, named set of elevated actions (dependency installs via
+  # the system package manager / MForce `deps --install`). It is NOT blanket root,
+  # and every privileged action is confirmed by you and written to the audit log.
+  enabled: false
+  allowed_actions:
+    - install_dependencies   # system package manager / mforce deps --install
+    - install_system_tool    # install a known external tool (e.g. nmap) you approve
+  require_confirmation: true
+
+remote:
+  # Installing tools/skills from the internet: downloads go to quarantine, are
+  # validated, and are only installed after you approve. 'allow' gates the feature;
+  # 'trusted_hosts' are pre-approved download origins (others still work but are
+  # flagged for extra confirmation).
+  allow_install: false
+  trusted_hosts:
+    - github.com
+    - raw.githubusercontent.com
+    - codeload.github.com

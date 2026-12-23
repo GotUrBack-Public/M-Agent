@@ -1,0 +1,19 @@
+{
+  "id": "osn521",
+  "name": "OSINT Search",
+  "category": "osint",
+  "entry": "rpx521.sh",
+  "enabled": false,
+  "version": "1.0.0",
+  "interface": "legacy-shell-v1",
+  "permission": "passive-network",
+  "description": "Reserved module ID for an OSINT search; not implemented yet.",
+  "author": "MForce Framework",
+  "risk": "low",
+  "requires_authorization": false,
+  "tags": [
+    "osint",
+    "search",
+    "passive"
+  ]
+}

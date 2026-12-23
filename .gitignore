@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# M-Agent runtime state (never commit engagement data, findings DB, downloads)
+/data/
+!/data/.gitkeep
+
+# local overrides
+/config/local.yaml
+
+# OS
+.DS_Store
+Thumbs.db

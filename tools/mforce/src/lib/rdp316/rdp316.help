@@ -1,0 +1,24 @@
+RDAP Registration
+
+Registration data using rdap.org (target disclosed to external provider).
+
+Usage:
+  bash src/functions/rdp316.sh [public target]
+Example:
+  bash src/functions/rdp316.sh example.org
+
+Scope: passive module with no --authorized or --allow-public flag.
+The query goes to rdap.org (and the registry it redirects to), never to the
+target itself; non-public IP addresses are refused.
+Exit codes: 0 completed, 2 refused or failed ([NOTICE]), 130 cancelled.
+
+Privacy
+The domain or IP goes to rdap.org and may be forwarded to a registry.
+Both services may log the lookup and your source IP. Submit only the
+public identifier in scope. Redact identifiers and contacts from reports.
+
+EDUCATIONAL PURPOSE / PROFESSIONAL USAGE
+Only inspect owned or authorized targets. GDPR-conscious use requires
+appropriate legal basis, data minimization, and safeguards.
+No module certifies GDPR compliance. HTTP checks are low-impact;
+rate limits are never bypassed; DOM matches are not XSS proof.

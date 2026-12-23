@@ -1,0 +1,22 @@
+{
+  "id": "tls213",
+  "name": "TLS Certificate",
+  "category": "net",
+  "entry": "tls213.sh",
+  "enabled": true,
+  "version": "1.0.0",
+  "interface": "legacy-shell-v1",
+  "permission": "passive-network",
+  "description": "Inspect public TLS certificate information.",
+  "author": "MForce Framework",
+  "risk": "low",
+  "requires_authorization": false,
+  "tags": [
+    "recon",
+    "tls",
+    "certificate"
+  ],
+  "references": [
+    "https://datatracker.ietf.org/doc/html/rfc8446"
+  ]
+}

@@ -1,0 +1,7 @@
+# M-Agent backend dependencies (kept intentionally small for easy install).
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+pydantic>=2.6
+PyYAML>=6.0
+python-multipart>=0.0.9

@@ -1,0 +1,22 @@
+{
+  "id": "rdp316",
+  "name": "RDAP Registration",
+  "category": "osint",
+  "entry": "rdp316.sh",
+  "enabled": true,
+  "version": "1.0.0",
+  "interface": "legacy-shell-v1",
+  "permission": "passive-network",
+  "description": "Review registration metadata from RDAP services.",
+  "author": "MForce Framework",
+  "risk": "low",
+  "requires_authorization": false,
+  "tags": [
+    "osint",
+    "rdap",
+    "registration"
+  ],
+  "references": [
+    "https://datatracker.ietf.org/doc/html/rfc7483"
+  ]
+}

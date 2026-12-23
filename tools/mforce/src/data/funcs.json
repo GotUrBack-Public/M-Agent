@@ -1,0 +1,228 @@
+{
+  "functions": [
+    {
+      "id": "frc386",
+      "entry": "lar386.sh",
+      "name": "Network Information",
+      "category": "net",
+      "enabled": true
+    },
+    {
+      "id": "frc742",
+      "entry": "qtx742.sh",
+      "name": "Connection Test",
+      "category": "net",
+      "enabled": false
+    },
+    {
+      "id": "sys193",
+      "entry": "vkn193.sh",
+      "name": "System Information",
+      "category": "sys",
+      "enabled": true
+    },
+    {
+      "id": "osn521",
+      "entry": "rpx521.sh",
+      "name": "OSINT Search",
+      "category": "osint",
+      "enabled": false
+    },
+    {
+      "id": "dns211",
+      "entry": "dns211.sh",
+      "name": "DNS Records",
+      "category": "net",
+      "enabled": true
+    },
+    {
+      "id": "ipa212",
+      "entry": "ipa212.sh",
+      "name": "IP Intelligence",
+      "category": "net",
+      "enabled": true
+    },
+    {
+      "id": "tls213",
+      "entry": "tls213.sh",
+      "name": "TLS Certificate",
+      "category": "net",
+      "enabled": true
+    },
+    {
+      "id": "hdr214",
+      "entry": "hdr214.sh",
+      "name": "HTTP Headers",
+      "category": "net",
+      "enabled": true
+    },
+    {
+      "id": "web311",
+      "entry": "web311.sh",
+      "name": "Website Inspector",
+      "category": "osint",
+      "enabled": true
+    },
+    {
+      "id": "api312",
+      "entry": "api312.sh",
+      "name": "API Metadata",
+      "category": "osint",
+      "enabled": true
+    },
+    {
+      "id": "rat313",
+      "entry": "rat313.sh",
+      "name": "Rate Limit Signals",
+      "category": "osint",
+      "enabled": true
+    },
+    {
+      "id": "jsn314",
+      "entry": "jsn314.sh",
+      "name": "JavaScript DOM Review",
+      "category": "osint",
+      "enabled": true
+    },
+    {
+      "id": "rob315",
+      "entry": "rob315.sh",
+      "name": "Robots & Sitemap",
+      "category": "osint",
+      "enabled": true
+    },
+    {
+      "id": "rdp316",
+      "entry": "rdp316.sh",
+      "name": "RDAP Registration",
+      "category": "osint",
+      "enabled": true
+    },
+    {
+      "id": "tcp401",
+      "entry": "tcp401.sh",
+      "name": "TCP Port Scanner",
+      "category": "offensive",
+      "enabled": true
+    },
+    {
+      "id": "upd501",
+      "entry": "upd501.sh",
+      "name": "Update MForce",
+      "category": "upd",
+      "enabled": true
+    },
+    {
+      "id": "xss402",
+      "entry": "xss402.sh",
+      "name": "XSS Payload Lab",
+      "category": "offensive",
+      "enabled": true
+    },
+    {
+      "id": "ref403",
+      "entry": "ref403.sh",
+      "name": "HTTP Reflection Inspector",
+      "category": "offensive",
+      "enabled": true
+    },
+    {
+      "id": "sec601",
+      "entry": "sec601.sh",
+      "name": "Local Secret Scanner",
+      "category": "defensive",
+      "enabled": true
+    },
+    {
+      "id": "sec602",
+      "entry": "sec602.sh",
+      "name": "SSH Config Auditor",
+      "category": "defensive",
+      "enabled": true
+    },
+    {
+      "id": "sec603",
+      "entry": "sec603.sh",
+      "name": "Dependency Pin Auditor",
+      "category": "defensive",
+      "enabled": true
+    },
+    {
+      "id": "log604",
+      "entry": "log604.sh",
+      "name": "Auth Log Analyzer",
+      "category": "defensive",
+      "enabled": true
+    },
+    {
+      "id": "cor404",
+      "entry": "cor404.sh",
+      "name": "CORS Policy Auditor",
+      "category": "offensive",
+      "enabled": true
+    },
+    {
+      "id": "met405",
+      "entry": "met405.sh",
+      "name": "HTTP Method Auditor",
+      "category": "offensive",
+      "enabled": true
+    },
+    {
+      "id": "coo406",
+      "entry": "coo406.sh",
+      "name": "Cookie Flag Auditor",
+      "category": "offensive",
+      "enabled": true
+    },
+    {
+      "id": "pth407",
+      "entry": "pth407.sh",
+      "name": "Exposure Path Auditor",
+      "category": "offensive",
+      "enabled": true
+    },
+    {
+      "id": "hsh701",
+      "entry": "hsh701.sh",
+      "name": "Hash Toolkit",
+      "category": "util",
+      "enabled": true
+    },
+    {
+      "id": "enc702",
+      "entry": "enc702.sh",
+      "name": "Encoding Workbench",
+      "category": "util",
+      "enabled": true
+    },
+    {
+      "id": "rpt703",
+      "entry": "rpt703.sh",
+      "name": "Report Builder",
+      "category": "util",
+      "enabled": true
+    },
+    {
+      "id": "fil801",
+      "entry": "fil801.sh",
+      "name": "File Permission Auditor",
+      "category": "file",
+      "enabled": true
+    },
+    {
+      "id": "fil802",
+      "entry": "fil802.sh",
+      "name": "Integrity Baseline",
+      "category": "file",
+      "enabled": true
+    },
+    {
+      "id": "cfg901",
+      "entry": "cfg901.sh",
+      "name": "MForce Settings",
+      "category": "cfg",
+      "enabled": true
+    }
+  ]
+}

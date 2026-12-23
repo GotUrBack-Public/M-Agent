@@ -1,0 +1,28 @@
+MForce Update Center — Educational Purpose / Professional Usage
+
+Updates MForce to the latest official commit on the main branch.
+Requires Git, Python 3, a clean working tree and an official origin remote.
+The updater refuses detached HEAD, other branches, diverged histories,
+local changes and non-official remote URLs.
+
+Accepted origin (owner/repository case-insensitive, optional ".git" and
+one trailing "/"):
+  https://github.com/GotUrBack-Public/MForce-Enhanced-Framework
+  git@github.com:GotUrBack-Public/MForce-Enhanced-Framework.git
+  ssh://git@github.com/GotUrBack-Public/MForce-Enhanced-Framework.git
+Forks, mirrors, other hosts and plain http:// are refused.
+
+Usage:
+  bash src/functions/upd501.sh --check
+  bash src/functions/upd501.sh
+  bash src/functions/upd501.sh --yes
+
+Update is a Git fast-forward, never a force reset.
+Progress animation is indeterminate, not a fake percentage.
+Restart the framework after successful update.
+
+Privacy
+Even --check fetches from GitHub after local checks pass. GitHub may
+log the source IP, repository and account used by Git. The updater does
+not push your files. Remove local paths and account details from Git errors
+before sharing them.
