@@ -1,5 +1,191 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>M-Agent</title></head>
-<body><h1>M-Agent</h1><p>Dashboard loading… (UI is added in the next step).</p>
-<p>API is live at <a href="/api/status">/api/status</a> · <a href="/healthz">/healthz</a></p>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M-Agent</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">M</span> M-Agent
+      <span class="tagline">authorized security testing</span>
+    </div>
+    <div class="engagement-picker">
+      <label>Engagement</label>
+      <select id="engagementSelect"><option value="">— none —</option></select>
+      <button id="newEngagementBtn" class="btn small">+ New</button>
+    </div>
+    <div class="status-pills">
+      <span id="pillOllama" class="pill" title="Ollama">LLM</span>
+      <span id="pillMforce" class="pill" title="MForce">MForce</span>
+      <span id="pillInternet" class="pill" title="Internet access">Net</span>
+      <span id="pillAdmin" class="pill" title="Privileged mode">Admin</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="overview">Overview</button>
+    <button class="tab" data-view="modules">Modules</button>
+    <button class="tab" data-view="findings">Findings</button>
+    <button class="tab" data-view="agent">Agent</button>
+    <button class="tab" data-view="skills">Skills &amp; Tools</button>
+    <button class="tab" data-view="settings">Settings</button>
+  </nav>
+
+  <main id="main">
+    <!-- Overview -->
+    <section class="view" id="view-overview">
+      <div class="grid">
+        <div class="panel"><h2>Status</h2><div id="statusBox" class="statusbox">…</div></div>
+        <div class="panel"><h2>Severity summary</h2><div id="sevSummary" class="sev-summary">—</div></div>
+      </div>
+      <div class="panel"><h2>Recent activity</h2><div id="activityBox" class="activity">—</div></div>
+    </section>
+
+    <!-- Modules -->
+    <section class="view hidden" id="view-modules">
+      <div class="toolbar">
+        <input id="moduleSearch" class="input" placeholder="Search modules…">
+        <select id="moduleCategory" class="input"><option value="">all categories</option></select>
+        <label class="chk"><input type="checkbox" id="moduleEnabledOnly" checked> enabled only</label>
+      </div>
+      <div class="split">
+        <div id="moduleList" class="list">—</div>
+        <div id="moduleDetail" class="panel detail"><p class="muted">Select a module.</p></div>
+      </div>
+    </section>
+
+    <!-- Findings -->
+    <section class="view hidden" id="view-findings">
+      <div class="toolbar">
+        <select id="findingSeverity" class="input"><option value="">all severities</option></select>
+        <select id="findingCategory" class="input"><option value="">all categories</option></select>
+        <span class="spacer"></span>
+        <a id="reportMd" class="btn small" target="_blank">Report .md</a>
+        <a id="reportHtml" class="btn small" target="_blank">Report .html</a>
+        <a id="reportJson" class="btn small" target="_blank">Report .json</a>
+      </div>
+      <div id="findingsList" class="findings">—</div>
+    </section>
+
+    <!-- Agent -->
+    <section class="view hidden" id="view-agent">
+      <div class="panel">
+        <h2>Autonomous agent</h2>
+        <p class="muted">The local model plans and runs modules through MForce's authorization gate.
+          It only touches targets inside the active engagement's scope.</p>
+        <div class="toolbar">
+          <input id="agentGoal" class="input grow" placeholder="Goal, e.g. 'map exposed services on the in-scope host'">
+          <button id="agentRun" class="btn">Run</button>
+        </div>
+        <div id="agentStream" class="stream">—</div>
+      </div>
+      <div class="panel">
+        <h2>Quick chat</h2>
+        <div id="chatLog" class="chatlog"></div>
+        <div class="toolbar">
+          <input id="chatInput" class="input grow" placeholder="Ask the local model…">
+          <button id="chatSend" class="btn">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tools -->
+    <section class="view hidden" id="view-skills">
+      <div class="grid">
+        <div class="panel">
+          <h2>Skills</h2>
+          <div id="skillsList" class="list compact">—</div>
+          <div class="dropzone" id="dropSkill"><b>Drop skill files / folder here</b><br>
+            <span class="muted">a folder with skill.json or SKILL.md</span></div>
+        </div>
+        <div class="panel">
+          <h2>Tools</h2>
+          <div id="toolsList" class="list compact">—</div>
+          <div class="dropzone" id="dropTool"><b>Drop tool / MForce-plugin here</b><br>
+            <span class="muted">tool.json, or a plugin with manifest.json</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Install from URL</h2>
+        <div class="toolbar">
+          <input id="remoteUrl" class="input grow" placeholder="https://…/plugin.zip (requires remote install enabled)">
+          <button id="remoteBtn" class="btn">Fetch</button>
+        </div>
+        <h3>Pending (awaiting your approval)</h3>
+        <div id="pendingList" class="pending">—</div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view hidden" id="view-settings">
+      <div class="panel">
+        <h2>Local model (Ollama)</h2>
+        <div class="field"><label>Base URL</label><input id="setBaseUrl" class="input"></div>
+        <div class="field"><label>Model</label>
+          <select id="setModel" class="input"></select>
+          <input id="setModelFree" class="input" placeholder="or type a model name">
+        </div>
+        <div class="toolbar">
+          <input id="pullName" class="input" placeholder="pull a model, e.g. llama3.1:8b">
+          <button id="pullBtn" class="btn small">Pull</button>
+          <span id="pullStatus" class="muted"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Capabilities</h2>
+        <label class="toggle"><input type="checkbox" id="tglInternet">
+          <span><b>Internet access</b> — let the agent use web_search / web_fetch (logged)</span></label>
+        <label class="toggle"><input type="checkbox" id="tglRemote">
+          <span><b>Remote install</b> — allow fetching tools/skills from URLs (staged for approval)</span></label>
+        <label class="toggle danger"><input type="checkbox" id="tglAdmin">
+          <span><b>Administrator (privileged) mode</b> — permit dependency/tool installs.
+            Each action still needs your confirmation.</span></label>
+        <div class="field"><label>Scope policy</label>
+          <select id="setScope" class="input">
+            <option value="enforce">enforce (scope required)</option>
+            <option value="lab">lab (private ranges)</option>
+            <option value="confirm">confirm each target</option>
+          </select></div>
+        <button id="saveSettings" class="btn">Save settings</button>
+        <span id="settingsSaved" class="muted"></span>
+      </div>
+      <div class="panel">
+        <h2>Privileged actions</h2>
+        <p class="muted">Available only while administrator mode is on. You confirm each run.</p>
+        <button class="btn small" data-priv="install_dependencies">Install MForce dependencies</button>
+        <div class="toolbar">
+          <input id="privPkg" class="input" placeholder="system tool, e.g. nmap">
+          <button class="btn small" data-priv="install_system_tool">Install tool</button>
+        </div>
+        <div id="privResult" class="stream small">—</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- New engagement modal -->
+  <div class="modal hidden" id="engModal">
+    <div class="modal-card">
+      <h2>New engagement</h2>
+      <div class="field"><label>Name</label><input id="engName" class="input" placeholder="Acme external test"></div>
+      <div class="field"><label>Client</label><input id="engClient" class="input" placeholder="Acme Corp"></div>
+      <div class="field"><label>Scope (one per line: CIDR / host)</label>
+        <textarea id="engScope" class="input" rows="3" placeholder="203.0.113.0/24&#10;app.example.test"></textarea></div>
+      <fieldset class="field"><legend>Authorization (required for active modules)</legend>
+        <input id="engAuthBy" class="input" placeholder="Approved by (e.g. CISO)">
+        <input id="engAuthRef" class="input" placeholder="Reference (e.g. ROE-2026-01)">
+      </fieldset>
+      <div class="toolbar end">
+        <button id="engCancel" class="btn small ghost">Cancel</button>
+        <button id="engCreate" class="btn">Create</button>
+      </div>
+      <div id="engError" class="error"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
