@@ -1,0 +1,41 @@
+{
+  "slug": "tshark",
+  "name": "TShark (Wireshark CLI)",
+  "type": "command",
+  "binary": "tshark",
+  "category": "traffic",
+  "license": "GPL-2.0",
+  "homepage": "https://www.wireshark.org",
+  "description": "Terminal protocol analyzer; deep packet dissection and pcap filtering.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y tshark",
+    "fedora": "sudo dnf install -y wireshark-cli",
+    "arch": "sudo pacman -S wireshark-cli",
+    "macos": "brew install wireshark",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "tshark --version",
+  "usage": [
+    {
+      "task": "Live capture summary",
+      "command": "sudo tshark -i eth0"
+    },
+    {
+      "task": "Read + display-filter a pcap",
+      "command": "tshark -r capture.pcap -Y 'http.request'"
+    },
+    {
+      "task": "Extract fields as columns",
+      "command": "tshark -r capture.pcap -T fields -e ip.src -e ip.dst -e tcp.port"
+    },
+    {
+      "task": "Follow a TCP stream",
+      "command": "tshark -r capture.pcap -q -z follow,tcp,ascii,0"
+    }
+  ],
+  "tips": [
+    "Use -Y for display filters, -f for capture filters."
+  ],
+  "notes": ""
+}

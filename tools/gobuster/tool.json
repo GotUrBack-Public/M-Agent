@@ -1,0 +1,39 @@
+{
+  "slug": "gobuster",
+  "name": "Gobuster",
+  "type": "command",
+  "binary": "gobuster",
+  "category": "web",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OJ/gobuster",
+  "description": "Brute-force URIs, DNS subdomains and vhosts.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y gobuster",
+    "fedora": "go install github.com/OJ/gobuster/v3@latest",
+    "arch": "sudo pacman -S gobuster",
+    "macos": "brew install gobuster",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "gobuster version",
+  "usage": [
+    {
+      "task": "Directory/file brute force",
+      "command": "gobuster dir -u http://TARGET -w /usr/share/wordlists/dirb/common.txt"
+    },
+    {
+      "task": "With extensions",
+      "command": "gobuster dir -u http://TARGET -w list.txt -x php,txt,html"
+    },
+    {
+      "task": "DNS subdomain brute force",
+      "command": "gobuster dns -d example.com -w subs.txt"
+    },
+    {
+      "task": "Vhost mode",
+      "command": "gobuster vhost -u http://TARGET -w subs.txt"
+    }
+  ],
+  "tips": [],
+  "notes": ""
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "httpx",
+  "name": "httpx",
+  "type": "command",
+  "binary": "httpx",
+  "category": "web",
+  "license": "MIT",
+  "homepage": "https://github.com/projectdiscovery/httpx",
+  "description": "Fast HTTP probing: status, titles, tech, redirects (ProjectDiscovery).",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest",
+    "fedora": "go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest",
+    "arch": "sudo pacman -S httpx",
+    "macos": "brew install httpx",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "httpx -version",
+  "usage": [
+    {
+      "task": "Probe a list for live web hosts",
+      "command": "httpx -l hosts.txt -silent"
+    },
+    {
+      "task": "Show status, title, tech",
+      "command": "httpx -l hosts.txt -sc -title -td"
+    },
+    {
+      "task": "Probe specific ports/paths",
+      "command": "httpx -l hosts.txt -ports 80,443,8080 -path /login"
+    }
+  ],
+  "tips": [
+    "Note: this is ProjectDiscovery httpx, not the Python httpx library."
+  ],
+  "notes": ""
+}

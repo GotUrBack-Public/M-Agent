@@ -1,0 +1,38 @@
+{
+  "slug": "masscan",
+  "name": "Masscan",
+  "type": "command",
+  "binary": "masscan",
+  "category": "network",
+  "license": "AGPL-3.0",
+  "homepage": "https://github.com/robertdavidgraham/masscan",
+  "description": "Internet-scale asynchronous TCP port scanner; extremely fast, confirm hits with nmap.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y masscan",
+    "fedora": "sudo dnf install -y masscan",
+    "arch": "sudo pacman -S masscan",
+    "macos": "brew install masscan",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "masscan --version",
+  "usage": [
+    {
+      "task": "Scan a few ports on a subnet",
+      "command": "sudo masscan 10.0.0.0/24 -p80,443 --rate 1000"
+    },
+    {
+      "task": "All ports, capped rate",
+      "command": "sudo masscan 10.0.0.5 -p0-65535 --rate 2000"
+    },
+    {
+      "task": "Output to file",
+      "command": "sudo masscan 10.0.0.0/24 -p1-1000 --rate 1000 -oG masscan.gnmap"
+    }
+  ],
+  "tips": [
+    "Keep --rate reasonable on networks you do not own the pipe for.",
+    "masscan finds open ports fast; re-scan those with nmap -sV for detail."
+  ],
+  "notes": ""
+}

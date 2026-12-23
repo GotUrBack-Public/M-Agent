@@ -1,0 +1,35 @@
+{
+  "slug": "enum4linux-ng",
+  "name": "enum4linux-ng",
+  "type": "command",
+  "binary": "enum4linux-ng",
+  "category": "network",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/cddmp/enum4linux-ng",
+  "description": "SMB/Windows enumeration (shares, users, groups, policy).",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "pipx install enum4linux-ng",
+    "fedora": "pipx install enum4linux-ng",
+    "arch": "pipx install enum4linux-ng",
+    "macos": "pipx install enum4linux-ng",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "enum4linux-ng -h",
+  "usage": [
+    {
+      "task": "Full enumeration",
+      "command": "enum4linux-ng -A TARGET"
+    },
+    {
+      "task": "Shares only",
+      "command": "enum4linux-ng -S TARGET"
+    },
+    {
+      "task": "Users only",
+      "command": "enum4linux-ng -U TARGET"
+    }
+  ],
+  "tips": [],
+  "notes": ""
+}

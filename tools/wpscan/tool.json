@@ -1,0 +1,38 @@
+{
+  "slug": "wpscan",
+  "name": "WPScan",
+  "type": "command",
+  "binary": "wpscan",
+  "category": "web",
+  "license": "WPScan Public Source License (free, non-commercial)",
+  "homepage": "https://wpscan.com",
+  "description": "WordPress security scanner: core, plugins, themes, users.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y wpscan",
+    "fedora": "gem install wpscan",
+    "arch": "gem install wpscan",
+    "macos": "brew install wpscan",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "wpscan --version",
+  "usage": [
+    {
+      "task": "Scan a WordPress site",
+      "command": "wpscan --url http://TARGET"
+    },
+    {
+      "task": "Enumerate vulnerable plugins",
+      "command": "wpscan --url http://TARGET --enumerate vp"
+    },
+    {
+      "task": "Enumerate users",
+      "command": "wpscan --url http://TARGET --enumerate u"
+    }
+  ],
+  "tips": [
+    "Add --api-token for the vulnerability database (free tier available).",
+    "License is free for non-commercial use; review terms for commercial engagements."
+  ],
+  "notes": ""
+}

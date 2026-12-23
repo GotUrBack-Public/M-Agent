@@ -1,0 +1,41 @@
+{
+  "slug": "searchsploit",
+  "name": "SearchSploit (Exploit-DB)",
+  "type": "command",
+  "binary": "searchsploit",
+  "category": "exploitation",
+  "license": "GPL-2.0",
+  "homepage": "https://gitlab.com/exploit-database/exploitdb",
+  "description": "Offline search of the Exploit-DB archive.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y exploitdb",
+    "fedora": "sudo dnf install -y exploitdb",
+    "arch": "sudo pacman -S exploitdb",
+    "macos": "brew install exploitdb",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "searchsploit --version",
+  "usage": [
+    {
+      "task": "Search by product/version",
+      "command": "searchsploit apache 2.4"
+    },
+    {
+      "task": "Show the exploit file path",
+      "command": "searchsploit -p 12345"
+    },
+    {
+      "task": "Copy an exploit locally",
+      "command": "searchsploit -m 12345"
+    },
+    {
+      "task": "Update the local DB",
+      "command": "sudo searchsploit -u"
+    }
+  ],
+  "tips": [
+    "A reference index; review and understand any exploit before use in an authorized test."
+  ],
+  "notes": ""
+}

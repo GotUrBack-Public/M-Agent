@@ -1,0 +1,37 @@
+{
+  "slug": "amass",
+  "name": "OWASP Amass",
+  "type": "command",
+  "binary": "amass",
+  "category": "osint",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/owasp-amass/amass",
+  "description": "Attack-surface mapping and subdomain discovery via many passive sources.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y amass",
+    "fedora": "go install -v github.com/owasp-amass/amass/v4/...@master",
+    "arch": "sudo pacman -S amass",
+    "macos": "brew install amass",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "amass -version",
+  "usage": [
+    {
+      "task": "Passive subdomain enum",
+      "command": "amass enum -passive -d example.com"
+    },
+    {
+      "task": "Active enum (brute + resolve)",
+      "command": "amass enum -active -d example.com"
+    },
+    {
+      "task": "Show the data source config",
+      "command": "amass enum -list"
+    }
+  ],
+  "tips": [
+    "Passive mode does not touch the target directly; prefer it first."
+  ],
+  "notes": ""
+}

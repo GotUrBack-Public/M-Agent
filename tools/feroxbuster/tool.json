@@ -1,0 +1,35 @@
+{
+  "slug": "feroxbuster",
+  "name": "feroxbuster",
+  "type": "command",
+  "binary": "feroxbuster",
+  "category": "web",
+  "license": "MIT",
+  "homepage": "https://github.com/epi052/feroxbuster",
+  "description": "Recursive content discovery in Rust; fast and recursion-aware.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y feroxbuster",
+    "fedora": "cargo install feroxbuster",
+    "arch": "sudo pacman -S feroxbuster",
+    "macos": "brew install feroxbuster",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "feroxbuster --version",
+  "usage": [
+    {
+      "task": "Recursive scan",
+      "command": "feroxbuster -u http://TARGET -w /usr/share/wordlists/dirb/common.txt"
+    },
+    {
+      "task": "Limit recursion depth",
+      "command": "feroxbuster -u http://TARGET -w list.txt -d 2"
+    },
+    {
+      "task": "Filter status codes",
+      "command": "feroxbuster -u http://TARGET -w list.txt -C 404,403"
+    }
+  ],
+  "tips": [],
+  "notes": ""
+}

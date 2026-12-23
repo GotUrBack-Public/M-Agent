@@ -1,0 +1,39 @@
+{
+  "slug": "trivy",
+  "name": "Trivy",
+  "type": "command",
+  "binary": "trivy",
+  "category": "infrastructure",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/aquasecurity/trivy",
+  "description": "Vulnerability + misconfig scanner for containers, filesystems and IaC.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y trivy",
+    "fedora": "sudo dnf install -y trivy",
+    "arch": "sudo pacman -S trivy",
+    "macos": "brew install trivy",
+    "windows": "winget install AquaSecurity.Trivy"
+  },
+  "check": "trivy --version",
+  "usage": [
+    {
+      "task": "Scan a container image",
+      "command": "trivy image nginx:latest"
+    },
+    {
+      "task": "Scan a local project for vulns",
+      "command": "trivy fs ."
+    },
+    {
+      "task": "Scan IaC/misconfig",
+      "command": "trivy config ."
+    },
+    {
+      "task": "Only high/critical",
+      "command": "trivy image --severity HIGH,CRITICAL nginx:latest"
+    }
+  ],
+  "tips": [],
+  "notes": ""
+}

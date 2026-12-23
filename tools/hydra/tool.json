@@ -1,0 +1,38 @@
+{
+  "slug": "hydra",
+  "name": "Hydra",
+  "type": "command",
+  "binary": "hydra",
+  "category": "authentication",
+  "license": "AGPL-3.0 (with OpenSSL exception)",
+  "homepage": "https://github.com/vanhauser-thc/thc-hydra",
+  "description": "Network login brute-forcer across many protocols.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y hydra",
+    "fedora": "sudo dnf install -y hydra",
+    "arch": "sudo pacman -S hydra",
+    "macos": "brew install hydra",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "hydra -h",
+  "usage": [
+    {
+      "task": "SSH with a known test account",
+      "command": "hydra -l testuser -P wordlist.txt ssh://TARGET"
+    },
+    {
+      "task": "HTTP POST form",
+      "command": "hydra -l admin -P wordlist.txt TARGET http-post-form '/login:user=^USER^&pass=^PASS^:F=incorrect'"
+    },
+    {
+      "task": "List supported services",
+      "command": "hydra -U http-get"
+    }
+  ],
+  "tips": [
+    "Authorized testing only. Use test/lab accounts you are permitted to target.",
+    "Respect lockout policies; throttle with -t to avoid locking real accounts."
+  ],
+  "notes": ""
+}

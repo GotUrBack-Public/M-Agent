@@ -1,0 +1,37 @@
+{
+  "slug": "dnsrecon",
+  "name": "DNSRecon",
+  "type": "command",
+  "binary": "dnsrecon",
+  "category": "dns",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/darkoperator/dnsrecon",
+  "description": "DNS enumeration: records, zone transfers, brute force, caches.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y dnsrecon",
+    "fedora": "pipx install dnsrecon",
+    "arch": "pipx install dnsrecon",
+    "macos": "pipx install dnsrecon",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "dnsrecon --version",
+  "usage": [
+    {
+      "task": "Standard records",
+      "command": "dnsrecon -d example.com"
+    },
+    {
+      "task": "Attempt zone transfer",
+      "command": "dnsrecon -d example.com -t axfr"
+    },
+    {
+      "task": "Subdomain brute force",
+      "command": "dnsrecon -d example.com -D /usr/share/wordlists/subdomains.txt -t brt"
+    }
+  ],
+  "tips": [
+    "Only enumerate domains you own or are authorized to assess."
+  ],
+  "notes": ""
+}

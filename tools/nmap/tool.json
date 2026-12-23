@@ -1,0 +1,62 @@
+{
+  "slug": "nmap",
+  "name": "Nmap",
+  "type": "command",
+  "binary": "nmap",
+  "category": "network",
+  "license": "NPSL (GPLv2-based)",
+  "homepage": "https://nmap.org",
+  "description": "Network/port scanner and service + OS detection; the de-facto recon tool.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y nmap",
+    "fedora": "sudo dnf install -y nmap",
+    "arch": "sudo pacman -S nmap",
+    "macos": "brew install nmap",
+    "windows": "winget install Insecure.Nmap"
+  },
+  "check": "nmap --version",
+  "usage": [
+    {
+      "task": "Fast top-1000 TCP ports",
+      "command": "nmap -T4 TARGET"
+    },
+    {
+      "task": "Service + version detection",
+      "command": "nmap -sV TARGET"
+    },
+    {
+      "task": "Service, OS, default scripts (thorough)",
+      "command": "nmap -A TARGET"
+    },
+    {
+      "task": "All 65535 TCP ports",
+      "command": "nmap -p- TARGET"
+    },
+    {
+      "task": "Specific ports",
+      "command": "nmap -p 22,80,443,8080 TARGET"
+    },
+    {
+      "task": "UDP top ports",
+      "command": "sudo nmap -sU --top-ports 50 TARGET"
+    },
+    {
+      "task": "Scan a subnet, only show live hosts",
+      "command": "nmap -sn 10.0.0.0/24"
+    },
+    {
+      "task": "Run a safe NSE script category",
+      "command": "nmap --script default,safe TARGET"
+    },
+    {
+      "task": "Save all output formats",
+      "command": "nmap -A -oA scan_TARGET TARGET"
+    }
+  ],
+  "tips": [
+    "-T4 is a good speed/accuracy balance on LANs; drop to -T3 over the internet.",
+    "sudo is needed for -sS (SYN) and -sU (UDP) and OS detection."
+  ],
+  "notes": ""
+}

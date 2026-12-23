@@ -1,0 +1,50 @@
+{
+  "slug": "metasploit",
+  "name": "Metasploit Framework",
+  "type": "command",
+  "binary": "msfconsole",
+  "category": "exploitation",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/rapid7/metasploit-framework",
+  "description": "The exploitation framework: modules for scanning, exploitation and post-exploitation.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "curl -fsSL https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > /tmp/msfinstall && chmod +x /tmp/msfinstall && sudo /tmp/msfinstall",
+    "fedora": "sudo dnf install -y metasploit (or the omnibus installer)",
+    "arch": "sudo pacman -S metasploit",
+    "macos": "brew install metasploit",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "msfconsole --version",
+  "usage": [
+    {
+      "task": "Start the console (quiet)",
+      "command": "msfconsole -q"
+    },
+    {
+      "task": "Search modules",
+      "command": "search type:auxiliary name:smb"
+    },
+    {
+      "task": "Use and inspect a module",
+      "command": "use auxiliary/scanner/smb/smb_version; options"
+    },
+    {
+      "task": "Set a target and run",
+      "command": "set RHOSTS TARGET; run"
+    },
+    {
+      "task": "Import an nmap scan into the DB",
+      "command": "db_nmap -sV TARGET"
+    },
+    {
+      "task": "Run a batch resource script",
+      "command": "msfconsole -q -r script.rc"
+    }
+  ],
+  "tips": [
+    "Authorized engagements only. Start with auxiliary/scanner modules before any exploit.",
+    "Use the database (msfdb init) to track hosts/services/loot per engagement."
+  ],
+  "notes": ""
+}

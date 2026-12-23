@@ -1,0 +1,42 @@
+{
+  "slug": "sqlmap",
+  "name": "sqlmap",
+  "type": "command",
+  "binary": "sqlmap",
+  "category": "web",
+  "license": "GPL-2.0",
+  "homepage": "https://sqlmap.org",
+  "description": "Automated SQL injection detection and exploitation.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y sqlmap",
+    "fedora": "pipx install sqlmap",
+    "arch": "sudo pacman -S sqlmap",
+    "macos": "brew install sqlmap",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "sqlmap --version",
+  "usage": [
+    {
+      "task": "Test a URL parameter",
+      "command": "sqlmap -u 'http://TARGET/item?id=1' --batch"
+    },
+    {
+      "task": "Enumerate databases",
+      "command": "sqlmap -u 'http://TARGET/item?id=1' --batch --dbs"
+    },
+    {
+      "task": "List tables in a DB",
+      "command": "sqlmap -u 'http://TARGET/item?id=1' --batch -D appdb --tables"
+    },
+    {
+      "task": "Test a request saved from a proxy",
+      "command": "sqlmap -r request.txt --batch"
+    }
+  ],
+  "tips": [
+    "Authorized testing only, against an application you own or are contracted to test.",
+    "--batch accepts defaults; review what it does before dumping data."
+  ],
+  "notes": ""
+}

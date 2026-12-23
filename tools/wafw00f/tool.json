@@ -1,0 +1,35 @@
+{
+  "slug": "wafw00f",
+  "name": "wafw00f",
+  "type": "command",
+  "binary": "wafw00f",
+  "category": "web",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/EnableSecurity/wafw00f",
+  "description": "Identify and fingerprint Web Application Firewalls.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y wafw00f",
+    "fedora": "pipx install wafw00f",
+    "arch": "pipx install wafw00f",
+    "macos": "pipx install wafw00f",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "wafw00f --version",
+  "usage": [
+    {
+      "task": "Detect a WAF",
+      "command": "wafw00f http://TARGET"
+    },
+    {
+      "task": "List detectable WAFs",
+      "command": "wafw00f -l"
+    },
+    {
+      "task": "Find all matches",
+      "command": "wafw00f -a http://TARGET"
+    }
+  ],
+  "tips": [],
+  "notes": ""
+}

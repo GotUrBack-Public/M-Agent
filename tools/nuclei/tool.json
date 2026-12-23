@@ -1,0 +1,45 @@
+{
+  "slug": "nuclei",
+  "name": "Nuclei",
+  "type": "command",
+  "binary": "nuclei",
+  "category": "web",
+  "license": "MIT",
+  "homepage": "https://github.com/projectdiscovery/nuclei",
+  "description": "Template-based vulnerability scanner (ProjectDiscovery); community templates.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest",
+    "fedora": "go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest",
+    "arch": "sudo pacman -S nuclei",
+    "macos": "brew install nuclei",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "nuclei -version",
+  "usage": [
+    {
+      "task": "Update templates",
+      "command": "nuclei -update-templates"
+    },
+    {
+      "task": "Scan a URL",
+      "command": "nuclei -u https://TARGET"
+    },
+    {
+      "task": "Scan a list of hosts",
+      "command": "nuclei -l hosts.txt"
+    },
+    {
+      "task": "Only run low-risk tags",
+      "command": "nuclei -u https://TARGET -tags cve,exposure -severity low,medium"
+    },
+    {
+      "task": "Pipe from httpx",
+      "command": "httpx -silent -l hosts.txt | nuclei"
+    }
+  ],
+  "tips": [
+    "Review template severity/tags; start with exposure/misconfig before anything intrusive."
+  ],
+  "notes": ""
+}

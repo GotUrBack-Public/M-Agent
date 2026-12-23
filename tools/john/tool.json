@@ -1,0 +1,45 @@
+{
+  "slug": "john",
+  "name": "John the Ripper",
+  "type": "command",
+  "binary": "john",
+  "category": "authentication",
+  "license": "GPL-2.0",
+  "homepage": "https://www.openwall.com/john",
+  "description": "Offline password-hash cracking (jumbo build).",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y john",
+    "fedora": "sudo dnf install -y john",
+    "arch": "sudo pacman -S john",
+    "macos": "brew install john-jumbo",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "john --version",
+  "usage": [
+    {
+      "task": "Crack a hash file (auto)",
+      "command": "john hashes.txt"
+    },
+    {
+      "task": "Wordlist + rules",
+      "command": "john --wordlist=rockyou.txt --rules hashes.txt"
+    },
+    {
+      "task": "Specify hash format",
+      "command": "john --format=sha512crypt hashes.txt"
+    },
+    {
+      "task": "Show cracked passwords",
+      "command": "john --show hashes.txt"
+    },
+    {
+      "task": "Convert a service to a hash (e.g. zip)",
+      "command": "zip2john file.zip > hashes.txt"
+    }
+  ],
+  "tips": [
+    "Offline cracking of hashes you are authorized to recover (e.g. from an engagement)."
+  ],
+  "notes": ""
+}

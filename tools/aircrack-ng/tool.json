@@ -1,0 +1,41 @@
+{
+  "slug": "aircrack-ng",
+  "name": "Aircrack-ng",
+  "type": "command",
+  "binary": "aircrack-ng",
+  "category": "wireless",
+  "license": "GPL-2.0",
+  "homepage": "https://www.aircrack-ng.org",
+  "description": "Wireless (Wi-Fi) security assessment suite.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y aircrack-ng",
+    "fedora": "sudo dnf install -y aircrack-ng",
+    "arch": "sudo pacman -S aircrack-ng",
+    "macos": "brew install aircrack-ng",
+    "windows": "WSL with USB passthrough, or native drivers (limited)"
+  },
+  "check": "aircrack-ng --version",
+  "usage": [
+    {
+      "task": "List wireless interfaces",
+      "command": "sudo airmon-ng"
+    },
+    {
+      "task": "Enable monitor mode",
+      "command": "sudo airmon-ng start wlan0"
+    },
+    {
+      "task": "Survey networks",
+      "command": "sudo airodump-ng wlan0mon"
+    },
+    {
+      "task": "Crack a captured WPA handshake (your own test AP)",
+      "command": "aircrack-ng -w wordlist.txt capture.cap"
+    }
+  ],
+  "tips": [
+    "Only assess wireless networks you own or are explicitly authorized to test."
+  ],
+  "notes": ""
+}

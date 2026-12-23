@@ -1,0 +1,49 @@
+{
+  "slug": "tcpdump",
+  "name": "tcpdump",
+  "type": "command",
+  "binary": "tcpdump",
+  "category": "traffic",
+  "license": "BSD-3-Clause",
+  "homepage": "https://www.tcpdump.org",
+  "description": "Command-line packet capture and inspection.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y tcpdump",
+    "fedora": "sudo dnf install -y tcpdump",
+    "arch": "sudo pacman -S tcpdump",
+    "macos": "brew install tcpdump",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "tcpdump --version",
+  "usage": [
+    {
+      "task": "List interfaces",
+      "command": "sudo tcpdump -D"
+    },
+    {
+      "task": "Capture on an interface",
+      "command": "sudo tcpdump -i eth0"
+    },
+    {
+      "task": "Capture to a pcap file",
+      "command": "sudo tcpdump -i eth0 -w capture.pcap"
+    },
+    {
+      "task": "Filter by host and port",
+      "command": "sudo tcpdump -i eth0 host TARGET and port 80"
+    },
+    {
+      "task": "Read a pcap file",
+      "command": "tcpdump -r capture.pcap -n"
+    },
+    {
+      "task": "Show packet payload (ASCII)",
+      "command": "sudo tcpdump -i eth0 -A port 80"
+    }
+  ],
+  "tips": [
+    "Only capture traffic on networks you are authorized to monitor (privacy/GDPR)."
+  ],
+  "notes": ""
+}

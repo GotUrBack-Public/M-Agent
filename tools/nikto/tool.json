@@ -1,0 +1,37 @@
+{
+  "slug": "nikto",
+  "name": "Nikto",
+  "type": "command",
+  "binary": "nikto",
+  "category": "web",
+  "license": "GPL-2.0",
+  "homepage": "https://github.com/sullo/nikto",
+  "description": "Web server scanner for known issues, outdated software and misconfig.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y nikto",
+    "fedora": "sudo dnf install -y nikto",
+    "arch": "sudo pacman -S nikto",
+    "macos": "brew install nikto",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "nikto -Version",
+  "usage": [
+    {
+      "task": "Scan a web host",
+      "command": "nikto -h http://TARGET"
+    },
+    {
+      "task": "Scan HTTPS on a port",
+      "command": "nikto -h TARGET -p 443 -ssl"
+    },
+    {
+      "task": "Save output",
+      "command": "nikto -h http://TARGET -o nikto.html -Format htm"
+    }
+  ],
+  "tips": [
+    "Noisy by design; only run against authorized web targets."
+  ],
+  "notes": ""
+}

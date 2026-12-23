@@ -1,0 +1,37 @@
+{
+  "slug": "theharvester",
+  "name": "theHarvester",
+  "type": "command",
+  "binary": "theHarvester",
+  "category": "osint",
+  "license": "AGPL-3.0",
+  "homepage": "https://github.com/laramies/theHarvester",
+  "description": "OSINT gathering: emails, subdomains, hosts from public sources.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y theharvester",
+    "fedora": "pipx install theHarvester",
+    "arch": "pipx install theHarvester",
+    "macos": "pipx install theHarvester",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "theHarvester --version",
+  "usage": [
+    {
+      "task": "Search across public sources",
+      "command": "theHarvester -d example.com -b all"
+    },
+    {
+      "task": "One source, limit results",
+      "command": "theHarvester -d example.com -b bing -l 200"
+    },
+    {
+      "task": "Write an HTML/JSON report",
+      "command": "theHarvester -d example.com -b all -f report"
+    }
+  ],
+  "tips": [
+    "Uses only public data; good for the recon phase of authorized tests."
+  ],
+  "notes": ""
+}

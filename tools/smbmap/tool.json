@@ -1,0 +1,37 @@
+{
+  "slug": "smbmap",
+  "name": "SMBMap",
+  "type": "command",
+  "binary": "smbmap",
+  "category": "network",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/ShawnDEvans/smbmap",
+  "description": "Enumerate SMB shares and permissions.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y smbmap",
+    "fedora": "pipx install smbmap",
+    "arch": "pipx install smbmap",
+    "macos": "pipx install smbmap",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "smbmap -h",
+  "usage": [
+    {
+      "task": "List shares anonymously",
+      "command": "smbmap -H TARGET"
+    },
+    {
+      "task": "With credentials",
+      "command": "smbmap -H TARGET -u USER -p PASS"
+    },
+    {
+      "task": "Recursive listing of a share",
+      "command": "smbmap -H TARGET -r SHARE"
+    }
+  ],
+  "tips": [
+    "Use credentials/targets you are authorized to access."
+  ],
+  "notes": ""
+}

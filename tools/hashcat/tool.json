@@ -1,0 +1,45 @@
+{
+  "slug": "hashcat",
+  "name": "hashcat",
+  "type": "command",
+  "binary": "hashcat",
+  "category": "authentication",
+  "license": "MIT",
+  "homepage": "https://hashcat.net/hashcat",
+  "description": "GPU-accelerated password-hash cracker.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y hashcat",
+    "fedora": "sudo dnf install -y hashcat",
+    "arch": "sudo pacman -S hashcat",
+    "macos": "brew install hashcat",
+    "windows": "winget install hashcat.hashcat"
+  },
+  "check": "hashcat --version",
+  "usage": [
+    {
+      "task": "Identify likely hash mode",
+      "command": "hashcat --identify hashes.txt"
+    },
+    {
+      "task": "Dictionary attack (e.g. MD5 = -m 0)",
+      "command": "hashcat -m 0 -a 0 hashes.txt rockyou.txt"
+    },
+    {
+      "task": "NTLM dictionary attack",
+      "command": "hashcat -m 1000 -a 0 hashes.txt rockyou.txt"
+    },
+    {
+      "task": "Mask (brute) attack",
+      "command": "hashcat -m 0 -a 3 hashes.txt '?l?l?l?l?d?d'"
+    },
+    {
+      "task": "Show cracked",
+      "command": "hashcat -m 0 hashes.txt --show"
+    }
+  ],
+  "tips": [
+    "-m sets the hash type; see `hashcat --help`. Authorized recovery only."
+  ],
+  "notes": ""
+}

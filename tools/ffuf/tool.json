@@ -1,0 +1,41 @@
+{
+  "slug": "ffuf",
+  "name": "ffuf",
+  "type": "command",
+  "binary": "ffuf",
+  "category": "web",
+  "license": "MIT",
+  "homepage": "https://github.com/ffuf/ffuf",
+  "description": "Fast web fuzzer for content/vhost/parameter discovery.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y ffuf",
+    "fedora": "go install github.com/ffuf/ffuf/v2@latest",
+    "arch": "sudo pacman -S ffuf",
+    "macos": "brew install ffuf",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "ffuf -V",
+  "usage": [
+    {
+      "task": "Directory brute force",
+      "command": "ffuf -u http://TARGET/FUZZ -w /usr/share/wordlists/dirb/common.txt"
+    },
+    {
+      "task": "Filter out 404s by size",
+      "command": "ffuf -u http://TARGET/FUZZ -w list.txt -fc 404"
+    },
+    {
+      "task": "Virtual-host discovery",
+      "command": "ffuf -u http://TARGET -H 'Host: FUZZ.example.com' -w subs.txt -fs 0"
+    },
+    {
+      "task": "Parameter fuzzing",
+      "command": "ffuf -u 'http://TARGET/page?FUZZ=1' -w params.txt -fw 42"
+    }
+  ],
+  "tips": [
+    "Tune -mc/-fc/-fs/-fw to filter responses; FUZZ marks the injection point."
+  ],
+  "notes": ""
+}

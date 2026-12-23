@@ -1,0 +1,37 @@
+{
+  "slug": "subfinder",
+  "name": "Subfinder",
+  "type": "command",
+  "binary": "subfinder",
+  "category": "osint",
+  "license": "MIT",
+  "homepage": "https://github.com/projectdiscovery/subfinder",
+  "description": "Fast passive subdomain discovery (ProjectDiscovery).",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest",
+    "fedora": "go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest",
+    "arch": "sudo pacman -S subfinder",
+    "macos": "brew install subfinder",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "subfinder -version",
+  "usage": [
+    {
+      "task": "Find subdomains",
+      "command": "subfinder -d example.com"
+    },
+    {
+      "task": "Silent, pipe to a file",
+      "command": "subfinder -silent -d example.com -o subs.txt"
+    },
+    {
+      "task": "Feed into httpx for live hosts",
+      "command": "subfinder -silent -d example.com | httpx -silent"
+    }
+  ],
+  "tips": [
+    "Add API keys in ~/.config/subfinder/provider-config.yaml for more sources."
+  ],
+  "notes": ""
+}

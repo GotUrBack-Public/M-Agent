@@ -1,0 +1,35 @@
+{
+  "slug": "whatweb",
+  "name": "WhatWeb",
+  "type": "command",
+  "binary": "whatweb",
+  "category": "web",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/urbanadventurer/WhatWeb",
+  "description": "Web technology fingerprinting (CMS, frameworks, servers).",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y whatweb",
+    "fedora": "gem install whatweb",
+    "arch": "sudo pacman -S whatweb",
+    "macos": "brew install whatweb",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "whatweb --version",
+  "usage": [
+    {
+      "task": "Fingerprint a site",
+      "command": "whatweb http://TARGET"
+    },
+    {
+      "task": "Aggressive detection",
+      "command": "whatweb -a 3 http://TARGET"
+    },
+    {
+      "task": "Scan a list",
+      "command": "whatweb -i hosts.txt --log-json=whatweb.json"
+    }
+  ],
+  "tips": [],
+  "notes": ""
+}

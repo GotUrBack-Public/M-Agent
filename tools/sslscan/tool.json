@@ -1,0 +1,31 @@
+{
+  "slug": "sslscan",
+  "name": "SSLScan",
+  "type": "command",
+  "binary": "sslscan",
+  "category": "tls",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/rbsec/sslscan",
+  "description": "Enumerate SSL/TLS protocols, ciphers and certificate details.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y sslscan",
+    "fedora": "sudo dnf install -y sslscan",
+    "arch": "sudo pacman -S sslscan",
+    "macos": "brew install sslscan",
+    "windows": "on Windows: run inside WSL (the installer sets WSL up); native Windows build optional"
+  },
+  "check": "sslscan --version",
+  "usage": [
+    {
+      "task": "Scan a TLS service",
+      "command": "sslscan TARGET:443"
+    },
+    {
+      "task": "Show certificate only",
+      "command": "sslscan --show-certificate --no-ciphersuites TARGET:443"
+    }
+  ],
+  "tips": [],
+  "notes": ""
+}

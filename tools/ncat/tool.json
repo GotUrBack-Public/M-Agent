@@ -1,0 +1,41 @@
+{
+  "slug": "ncat",
+  "name": "Ncat / Netcat",
+  "type": "command",
+  "binary": "ncat",
+  "category": "network",
+  "license": "NPSL",
+  "homepage": "https://nmap.org/ncat",
+  "description": "Read/write network connections; banner grabbing, listeners, data transfer.",
+  "authorized_use_only": true,
+  "install": {
+    "debian": "sudo apt install -y ncat",
+    "fedora": "sudo dnf install -y nmap-ncat",
+    "arch": "sudo pacman -S nmap",
+    "macos": "brew install nmap",
+    "windows": "winget install Insecure.Nmap"
+  },
+  "check": "ncat --version",
+  "usage": [
+    {
+      "task": "Grab a service banner",
+      "command": "ncat TARGET 22"
+    },
+    {
+      "task": "Manual HTTP request",
+      "command": "printf 'GET / HTTP/1.0\\r\\n\\r\\n' | ncat TARGET 80"
+    },
+    {
+      "task": "Listen on a local port",
+      "command": "ncat -lvnp 9001"
+    },
+    {
+      "task": "Test TCP connectivity",
+      "command": "ncat -zv TARGET 443"
+    }
+  ],
+  "tips": [
+    "Use on hosts/services you are authorized to interact with."
+  ],
+  "notes": ""
+}
