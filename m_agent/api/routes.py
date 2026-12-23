@@ -23,6 +23,7 @@ from ..skills import registry, installer
 from ..agent import analysis, privileged
 from ..agent.orchestrator import Orchestrator
 from ..ollama_client import OllamaError
+from .. import provision
 
 router = APIRouter()
 
@@ -269,6 +270,63 @@ async def skills():
 @router.get("/tools")
 async def tools():
     return {"tools": registry.list_tools()}
+
+
+@router.get("/tools/{slug}")
+async def tool_detail(slug: str):
+    meta = registry.get_tool_meta(slug)
+    if not meta:
+        raise HTTPException(404, "unknown tool")
+    return meta
+
+
+# -- toolkit provisioner ----------------------------------------------
+@router.get("/toolkit")
+async def toolkit_status():
+    return provision.status_all()
+
+
+class ToolkitBody(BaseModel):
+    slugs: list[str]
+
+
+@router.post("/toolkit/propose")
+async def toolkit_propose(body: ToolkitBody):
+    try:
+        return provision.propose(body.slugs)
+    except provision.ProvisionError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@router.websocket("/ws/toolkit-install")
+async def ws_toolkit_install(ws: WebSocket):
+    await ws.accept()
+    try:
+        data = await ws.receive_json()
+        token = str(data.get("token", ""))
+
+        async def on_event(ev: dict):
+            await ws.send_json(ev)
+
+        result = await provision.install(token, on_event)
+        await ws.send_json({"type": "done", "result": result})
+    except WebSocketDisconnect:
+        return
+    except provision.ProvisionError as exc:
+        try:
+            await ws.send_json({"type": "error", "error": str(exc)})
+        except Exception:
+            pass
+    except Exception as exc:  # noqa: BLE001
+        try:
+            await ws.send_json({"type": "error", "error": f"{type(exc).__name__}: {exc}"})
+        except Exception:
+            pass
+    finally:
+        try:
+            await ws.close()
+        except Exception:
+            pass
 
 
 @router.post("/install/upload")

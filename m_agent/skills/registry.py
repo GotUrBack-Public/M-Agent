@@ -58,6 +58,19 @@ def get_skill(slug: str) -> dict | None:
             "enabled": bool(meta.get("enabled", True))}
 
 
+def get_tool_meta(slug: str) -> dict | None:
+    """Return the full tool.json for a tool slug (knowledge + install + usage)."""
+    base = get_config().tools_dir
+    child = base / slug
+    if not child.is_dir():
+        return None
+    meta = _read_json(child / "tool.json")
+    if not meta:
+        return None
+    meta.setdefault("slug", slug)
+    return meta
+
+
 def list_tools() -> list[dict]:
     base = get_config().tools_dir
     out = []

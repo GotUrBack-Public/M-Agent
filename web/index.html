@@ -116,6 +116,18 @@
         <h3>Pending (awaiting your approval)</h3>
         <div id="pendingList" class="pending">—</div>
       </div>
+      <div class="panel">
+        <h2>Toolkit — out-of-the-box tools (nmap, metasploit, …)</h2>
+        <p class="muted" id="toolkitPlat">—</p>
+        <div class="toolbar">
+          <button id="toolkitRefresh" class="btn small ghost">Refresh</button>
+          <button id="toolkitSelectMissing" class="btn small ghost">Select missing</button>
+          <button id="toolkitInstall" class="btn small">Install selected</button>
+          <span id="toolkitHint" class="muted"></span>
+        </div>
+        <div id="toolkitGrid" class="list compact">—</div>
+        <div id="toolkitStream" class="stream small hidden"></div>
+      </div>
     </section>
 
     <!-- Settings -->
@@ -181,6 +193,15 @@
         <button id="engCreate" class="btn">Create</button>
       </div>
       <div id="engError" class="error"></div>
+    </div>
+  </div>
+
+  <!-- tool usage modal -->
+  <div class="modal hidden" id="usageModal">
+    <div class="modal-card">
+      <h2 id="usageTitle"></h2>
+      <div id="usageBody"></div>
+      <div class="toolbar end"><button id="usageClose" class="btn small ghost">Close</button></div>
     </div>
   </div>
 

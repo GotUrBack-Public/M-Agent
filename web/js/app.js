@@ -27,7 +27,7 @@ function onView(v) {
   if (v === 'overview') loadOverview();
   if (v === 'modules') loadModules();
   if (v === 'findings') loadFindings();
-  if (v === 'skills') { loadSkills(); loadTools(); loadPending(); }
+  if (v === 'skills') { loadSkills(); loadTools(); loadPending(); loadToolkit(); }
   if (v === 'settings') loadSettingsView();
 }
 
@@ -275,10 +275,74 @@ async function loadSkills() {
 async function loadTools() {
   const d = await API.get('/tools');
   $('#toolsList').innerHTML = d.tools.map(t =>
-    `<div class="row"><div class="r-top"><b>${esc(t.name)}</b><span class="badge cat">${esc(t.type)}</span></div>
+    `<div class="row" data-tool="${esc(t.slug)}"><div class="r-top"><b>${esc(t.name)}</b><span class="badge cat">${esc(t.type)}</span></div>
      <div class="muted" style="font-size:.78rem">${esc(t.description || t.slug)}</div></div>`).join('')
     || '<p class="muted">No tools.</p>';
+  $$('#toolsList [data-tool]').forEach(r => r.addEventListener('click', () => showUsage(r.dataset.tool)));
 }
+
+async function showUsage(slug) {
+  let t; try { t = await API.get('/tools/' + slug); } catch (e) { return toast(e.message, 'bad'); }
+  $('#usageTitle').textContent = `${t.name} — ${t.binary || slug}`;
+  const inst = t.install || {};
+  $('#usageBody').innerHTML = `
+    <p>${esc(t.description || '')}</p>
+    <p class="muted">${esc(t.category || '')} · ${esc(t.license || '')} · <a href="${esc(t.homepage || '#')}" target="_blank">homepage</a>
+      ${t.authorized_use_only ? ' · <b>authorized use only</b>' : ''}</p>
+    <h3>Install</h3>
+    <pre>${Object.entries(inst).map(([k, v]) => k + ': ' + esc(v)).join('\n')}</pre>
+    <p class="muted">check: <code>${esc(t.check || '')}</code></p>
+    <h3>Usage</h3>
+    ${(t.usage || []).map(u => `<div style="margin:.4rem 0"><div>${esc(u.task)}</div>
+      <pre>${esc(u.command)}</pre>${u.notes ? `<div class="muted" style="font-size:.78rem">${esc(u.notes)}</div>` : ''}</div>`).join('')}
+    ${(t.tips || []).length ? '<h3>Tips</h3><ul>' + t.tips.map(x => `<li class="muted">${esc(x)}</li>`).join('') + '</ul>' : ''}`;
+  $('#usageModal').classList.remove('hidden');
+}
+$('#usageClose').addEventListener('click', () => $('#usageModal').classList.add('hidden'));
+
+let toolkitState = { tools: [] };
+async function loadToolkit() {
+  let d; try { d = await API.get('/toolkit'); } catch (e) { $('#toolkitGrid').innerHTML = `<p class="error">${esc(e.message)}</p>`; return; }
+  toolkitState = d;
+  const wsl = d.wsl || {};
+  let plat = `platform: <b>${esc(d.platform)}</b> (install set: ${esc(d.install_key)})`;
+  if (wsl.applicable) plat += ` · WSL: ${wsl.available ? 'ready' : '<b style="color:#e65100">not set up</b>'}`;
+  plat += d.privileged_enabled ? ' · admin: on' : ' · <b style="color:#e65100">admin off</b> (enable in Settings to install)';
+  $('#toolkitPlat').innerHTML = plat;
+  $('#toolkitGrid').innerHTML = d.tools.map(t => {
+    const st = t.installed === true ? '<span class="badge" style="color:#2ecc71">installed</span>'
+      : t.installed === false ? '<span class="badge" style="color:#e5534b">missing</span>'
+      : '<span class="badge">unknown</span>';
+    return `<label class="row" style="cursor:pointer"><div class="r-top">
+      <span><input type="checkbox" data-tk="${esc(t.slug)}"> <b>${esc(t.name)}</b></span>${st}</div>
+      <div class="muted" style="font-size:.75rem">${esc(t.category)} · ${esc(t.license)}${t.authorized_use_only ? ' · authorized-use' : ''}</div></label>`;
+  }).join('');
+}
+$('#toolkitRefresh').addEventListener('click', loadToolkit);
+$('#toolkitSelectMissing').addEventListener('click', () => {
+  $$('#toolkitGrid [data-tk]').forEach((cb, i) => { cb.checked = toolkitState.tools[i]?.installed === false; });
+});
+$('#toolkitInstall').addEventListener('click', async () => {
+  const slugs = $$('#toolkitGrid [data-tk]:checked').map(cb => cb.dataset.tk);
+  if (!slugs.length) return toast('select at least one tool', 'bad');
+  let prop; try { prop = await API.post('/toolkit/propose', { slugs }); } catch (e) { return toast(e.message, 'bad'); }
+  if (!prop.privileged_enabled) return toast('enable administrator mode in Settings first', 'bad');
+  if (prop.wsl && prop.wsl.applicable && !prop.wsl.available)
+    return toast('WSL is not set up — run install.ps1 first', 'bad');
+  const cmds = prop.items.map(i => `• ${i.name}: ${i.command}`).join('\n');
+  if (!confirm(`Install ${prop.items.length} tool(s)?\n\nThese commands will run (with sudo where shown):\n\n${cmds}`)) return;
+  const box = $('#toolkitStream'); box.classList.remove('hidden'); box.textContent = 'starting…\n';
+  const sock = API.ws('/ws/toolkit-install', ev => {
+    if (ev.type === 'tool_start') box.textContent += `\n### ${ev.slug}: ${ev.command}\n`;
+    else if (ev.type === 'line') box.textContent += ev.line + '\n';
+    else if (ev.type === 'tool_done') box.textContent += `>>> ${ev.slug} exit ${ev.exit_status}\n`;
+    else if (ev.type === 'tool_error') box.textContent += `!!! ${ev.slug}: ${ev.error}\n`;
+    else if (ev.type === 'error') box.textContent += 'ERROR: ' + ev.error + '\n';
+    else if (ev.type === 'done') { box.textContent += '\n— finished —\n'; loadToolkit(); }
+    box.scrollTop = box.scrollHeight;
+  });
+  sock.onopen = () => sock.send(JSON.stringify({ token: prop.token }));
+});
 async function loadPending() {
   const d = await API.get('/install/pending');
   $('#pendingList').innerHTML = d.pending.length ? d.pending.map(p => `
