@@ -30,9 +30,52 @@ local web dashboard.
   agent, and a scoped "administrator" mode for dependency installs — each with
   confirmation and an audit entry. No silent remote-code execution, no blanket root.
 
-## Status
+## Quickstart
 
-Early scaffold. See `docs/ARCHITECTURE.md` for the design and the roadmap.
+### Linux / macOS
+```bash
+./install.sh --ollama --model llama3.1:8b   # venv + deps + MForce; optional Ollama + model
+source .venv/bin/activate
+python -m m_agent                            # opens http://127.0.0.1:8077/
+```
+
+### Windows 11
+```powershell
+.\install.ps1 -SetupWsl -Ollama             # venv + deps; checks/enables WSL; optional Ollama
+.\.venv\Scripts\Activate.ps1
+python -m m_agent
+```
+The security toolkit (nmap, metasploit, …) runs inside **WSL** on Windows; the
+installer sets WSL up.
+
+### Docker (Ollama + M-Agent together)
+```bash
+docker compose up -d
+docker compose exec ollama ollama pull llama3.1:8b
+# open http://127.0.0.1:8077/
+```
+
+### Installing the toolkit
+Open the dashboard → **Skills & Tools → Toolkit**, enable **administrator mode**
+in Settings, select the tools and confirm. Each install command is shown before it
+runs and recorded in the audit log.
+
+## Development
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+See `docs/ARCHITECTURE.md` for the design and `docs/MFORCE_USAGE.md` for how the
+engine is driven.
+
+## Scope of the toolkit
+
+M-Agent bundles usage knowledge for the popular open-source offensive/defensive
+tools (the Kali flagships) and provisions them from official sources. It does **not**
+include phishing or adversary-in-the-middle credential-harvesting kits — those build
+a real credential/session-theft capability against third parties, which is out of
+scope for this project regardless of framing.
 
 ## License
 
