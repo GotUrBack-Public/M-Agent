@@ -1,0 +1,37 @@
+# One-command local stack: Ollama + M-Agent.
+#
+#   docker compose up -d
+#   # pull a model into the ollama service (first time):
+#   docker compose exec ollama ollama pull llama3.1:8b
+#   # open the dashboard:
+#   http://127.0.0.1:8077/
+#
+# For GPU acceleration on the Ollama service, see the Ollama docs (add a
+# `deploy.resources.reservations.devices` GPU block).
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: m-agent-ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+  m-agent:
+    build: .
+    container_name: m-agent
+    depends_on:
+      - ollama
+    environment:
+      MAGENT_OLLAMA__BASE_URL: "http://ollama:11434"
+      MAGENT_OLLAMA__MODEL: "llama3.1:8b"
+    ports:
+      - "127.0.0.1:8077:8077"
+    volumes:
+      - magent-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  magent-data:
